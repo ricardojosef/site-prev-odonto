@@ -440,34 +440,92 @@ section{padding:110px 0;position:relative}
   .agende-grid{grid-template-columns:1fr}
   .grid-ben,.grid-quadros,.grid-casos,.grid-depo{grid-template-columns:repeat(2,1fr)}
   .rodape-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .quem-stat{right:12px}
   .nav{display:none}
   .menu-btn{display:block}
+  /* menu aberto: painel branco com links escuros (inclusive sobre a hero) */
+  .topo.menu-aberto .nav{
+    display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:6px;
+    padding:18px 24px 24px;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 24px 50px -30px rgba(11,24,115,.7);
+  }
+  .topo.menu-aberto .nav a{color:var(--azul-profundo);padding:10px 0;font-size:1rem}
+  .topo.menu-aberto{background:rgba(255,255,255,.97)}
+  .topo.menu-aberto .topo-logo{--logo-cor:#0B0E9E;--logo-sub:#0B0E9E}
+  .topo.menu-aberto .menu-btn{color:var(--azul-profundo)}
 }
 
 @media (max-width:768px){
   body{font-size:16px}
-  section{padding:76px 0}
+  section{padding:72px 0}
+  .container{padding:0 20px}
   .topo .btn{display:none}
+  .topo-in{gap:12px}
+  .topo-logo,.topo.fixo .topo-logo{height:40px;max-width:calc(100vw - 100px)}
 
-  /* HERO no mobile */
-  .hero{min-height:0;padding:120px 0 68px;text-align:center}
+  h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+  h2{font-size:clamp(1.6rem,7vw,2.2rem)}
+  .lead{font-size:1rem}
+  .eyebrow{letter-spacing:.16em;gap:8px;max-width:100%}
+  .eyebrow::before{width:22px;flex:none}
+
+  /* HERO no mobile: logo → foto → selo → título → texto → botões → tags */
+  .hero{min-height:0;padding:96px 0 60px;text-align:center}
   .hero-bg-desktop{display:none}          /* fundo desktop some */
-  .hero-logo{height:70px;margin:0 auto 26px}
-  .hero-selo{margin-inline:auto}
-  .hero-sub{margin-inline:auto}
-  .hero-ctas{justify-content:center}
-  .hero-tags{justify-content:center}
-  .hero-foto{display:none}                 /* foto do especialista fica no desktop/tablet */
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-copy{display:contents}
+  .hero-logo{order:1;height:auto;width:min(260px,78%);margin:0 auto 24px;align-self:center}
+  .hero-foto{order:2;width:100%;max-width:360px;margin:0 auto 26px;align-self:center}
+  .hero-selo{order:3;align-self:center;margin:0 auto 18px;font-size:.7rem;letter-spacing:.12em;padding:8px 16px;max-width:100%}
+  .hero h1{order:4;font-size:clamp(1.8rem,8.2vw,2.5rem);margin-bottom:18px}
+  .hero-sub{order:5;margin-inline:auto;font-size:1rem;margin-bottom:0}
+  .hero-ctas{order:6;justify-content:center;margin:28px 0 26px;gap:12px}
+  .hero-tags{order:7;justify-content:center;gap:8px}
+  .hero-tags li{padding:7px 14px;font-size:.8rem}
 
-  .grid-ben,.grid-quadros,.grid-casos,.grid-depo{grid-template-columns:1fr}
-  .quem-foto{--quem-raio:220px;--quem-borda:10px}
-  .quem-foto img{height:420px}
-  .quem-stat{right:12px;bottom:-20px}
+  .hero-foto-moldura{border-radius:999px 999px var(--raio) var(--raio)}
+  .hero-foto-moldura img{height:auto;aspect-ratio:4/5}
+  .hero-card{left:12px;right:12px;bottom:12px;max-width:none;padding:14px 18px;text-align:left;border-radius:var(--raio-sm)}
+  .hero-card strong{font-size:1.05rem}
+  .hero-card span{font-size:.8rem}
+  .hero-card .cro{font-size:.68rem;margin-top:6px}
+
+  .grid-ben,.grid-quadros,.grid-casos,.grid-depo{grid-template-columns:1fr;gap:18px;margin-top:40px}
+  .card-ben{padding:30px 24px}
+  .card-quadro{padding:28px 24px}
+  .card-depo{padding:30px 24px}
+  .caso-txt{padding:22px 22px 26px}
+  .caso-imgs img{height:auto;aspect-ratio:3/4}
+
+  .quem-grid{gap:48px}
+  .quem-foto{--quem-raio:999px;--quem-borda:8px}
+  .quem-foto img{height:auto;aspect-ratio:4/5}
+  .quem-stat{right:10px;bottom:-18px;padding:16px 20px}
+  .quem-stat b{font-size:1.9rem}
+
+  .agende-grid{gap:28px;margin-top:40px}
+  .agende-info{padding:28px 22px}
+  .info-item{gap:14px}
+  .info-item p{overflow-wrap:anywhere}
+  .mapa,.mapa iframe{min-height:320px}
+
+  .rodape{padding-top:60px}
   .rodape-grid{grid-template-columns:1fr;gap:36px}
+  .rodape-logo{height:auto;width:min(240px,100%);box-sizing:border-box}
   .rodape-base{flex-direction:column;text-align:center}
-  .agende-info{padding:32px 26px}
-  .btn{width:100%;padding:17px 26px}
-  .topo-logo{height:44px}
+
+  .btn{width:100%;padding:16px 22px;font-size:.95rem;text-align:center;white-space:normal}
+  .zap{right:16px;bottom:16px;width:54px;height:54px}
+  .zap svg{width:27px;height:27px}
+}
+
+@media (max-width:360px){
+  .container{padding:0 16px}
+  .hero h1{font-size:1.7rem}
+  .hero-sub{font-size:.95rem}
+  .card-ben,.card-quadro,.card-depo{padding:26px 20px}
+  .agende-info{padding:24px 18px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -998,7 +1056,9 @@ if(!semMovimento){
     .from('.hero-sub',        { y:28, autoAlpha:0, duration:.8 }, '-=.6')
     .from('.hero-ctas',       { y:24, autoAlpha:0, duration:.7 }, '-=.5')
     .from('.hero-tags li',    { y:18, autoAlpha:0, duration:.5, stagger:.08 }, '-=.5')
-    .from('.hero-foto',       { x:70, autoAlpha:0, duration:1.2 }, '-=1.1')
+    .from('.hero-foto',       window.matchMedia('(max-width:768px)').matches
+                                ? { y:40, autoAlpha:0, duration:1 }
+                                : { x:70, autoAlpha:0, duration:1.2 }, '-=1.1')
     .from('.hero-card',       { y:30, autoAlpha:0, duration:.8 }, '-=.6');
 
   /* ---------- Parallax do fundo da hero ---------- */
@@ -1082,16 +1142,15 @@ ScrollTrigger.create({
 });
 
 /* ---------- Menu mobile ---------- */
-document.querySelector('.menu-btn')?.addEventListener('click', ()=>{
-  const nav = document.querySelector('.nav');
-  const aberto = nav.style.display === 'flex';
-  Object.assign(nav.style, aberto ? { display:'none' } : {
-    display:'flex', position:'absolute', top:'100%', left:'0', right:'0',
-    flexDirection:'column', gap:'18px', padding:'26px 24px',
-    background:'rgba(255,255,255,.96)', backdropFilter:'blur(16px)',
-    boxShadow:'0 24px 50px -30px rgba(11,24,115,.7)'
-  });
+const menuBtn = document.querySelector('.menu-btn');
+menuBtn?.addEventListener('click', ()=>{
+  const aberto = topo.classList.toggle('menu-aberto');
+  menuBtn.setAttribute('aria-expanded', aberto);
 });
+document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', ()=>{
+  topo.classList.remove('menu-aberto');
+  menuBtn?.setAttribute('aria-expanded', 'false');
+}));
 </script>
 </body>
 </html>
